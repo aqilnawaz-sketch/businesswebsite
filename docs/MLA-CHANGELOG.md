@@ -2,6 +2,10 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-11-28 — Family Courts Act fix and no-promise wording
+- Homepage Family Courts card: MFLO 1961 replaced with West Pakistan Family Courts Act 1964, custody under Guardians and Wards Act 1890.
+- Owner-approved rewording (no outcome promise, position kept): homepage bail line, About strategy line, Advocate page 'proven track record'. 'One of the established lawyers' left (locked paragraph).
+
 ## 2026-11-28 — Phone numbers in international format
 - Owner request: show numbers with the country code for callers abroad. 61 visible numbers on 18 pages (mostly Urdu pages and meta descriptions) changed from 0333-3621111 / 0300-8681692 to +92 333 362 1111 (primary) / +92 300 868 1692 (secondary). tel: links and schema were already +92. No other change.
 
