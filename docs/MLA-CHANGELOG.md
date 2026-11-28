@@ -2,6 +2,10 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-11-28 — NAB pages updated for National Accountability (Amendment) Act 2026
+- Source: NA Bill text (na.gov.pk/uploads/documents/69a98cc76716e_914.pdf); reported gazetted 5 Mar 2026. s.5(o) Rs 500m indexed to PBS inflation from 1 Jul 2022; s.9(b) bail by Accountability Court and HC under CrPC 439/496/497/498; new s.32A second appeal to FCC within 30 days.
+- NAB page body, key point and FAQ (visible + schema) updated; NAB/FIA arrest guide threshold and bail line updated; 'Expert' removed from guide descriptions. Owner approved 28 Nov 2026.
+
 ## 2026-11-28 — Family Courts Act fix and no-promise wording
 - Homepage Family Courts card: MFLO 1961 replaced with West Pakistan Family Courts Act 1964, custody under Guardians and Wards Act 1890.
 - Owner-approved rewording (no outcome promise, position kept): homepage bail line, About strategy line, Advocate page 'proven track record'. 'One of the established lawyers' left (locked paragraph).
