@@ -2,6 +2,17 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-11-29 — Fixes from ChatGPT audit #3 (owner approved by MCQ)
+- Writ guide: 'divisions' -> districts assigned by LHC (incl. Bahawalpur, Bahawalnagar, Rahim Yar Khan), check current arrangement.
+- Service Tribunal guide: PEEDA 2006 limits from official Punjab text (regulationswing.punjab.gov.pk): s.16(1) 30 days; s.19(1) 30 days; s.19(2) no decision in 60 days -> Tribunal within 90 days of filing.
+- Property transfer guide: Fard/mutation via PLRA (online, Arazi Record Centre, Arazi Moawin), not Patwari; Fard is not proof of clean title.
+- PECA guide: SMPRA and Social Media Protection Tribunal (Gazette 29 Jan 2025, link).
+- NAB page: 'only' softened; s.5(o), Schedule, case-by-case.
+- Homepage constitutional panel (07/09, hidden detail panel): same 'divisions' sentence fixed with the wording approved for the constitutional page on 28 Nov.
+- Family page: Family Courts Act listed first as procedure; MFLO etc. as substantive law.
+- Rejected (verified): NADRA typed-form/originals lines are from NADRA's own portal; homepage counters show real figures in HTML; 490+ cushion deliberate; sitemap has 43 URLs; 'best' sentences and testimonials kept by owner.
+- Owner: 'Mian Ubaid Akhtar Advocate / Mian Law Associates' Maps listing is a separate lawyer; leave it.
+
 ## 2026-11-29 — Name variants (owner request: search my name, fill gaps)
 - Google autocomplete turns 'mian aqil' into 'mian aqeel nawaz'; added Person alternateName [Mian Aqeel Nawaz, Aqil Nawaz, Aqeel Nawaz, میاں عاقل نواز] on all pages (hidden data only; owner kept visible name as 'Mian Aqil Nawaz').
 - Name searches checked 29 Nov (signed-in browser): mlabwp.com.pk #1 with the Business Profile panel for Mian Aqil Nawaz, Mian Aqil Nawaz Advocate, Aqil/Aqeel Nawaz advocate Bahawalpur, Mian Aqeel Nawaz, contact number, Urdu name. Gaps: LinkedIn not in top 8; Lahore firm mianlawassociates.pk at #2 for bare 'Mian Law Associates'; wrong legal.com.pk listing at #6 for 'Mian Law Associates Bahawalpur'.
