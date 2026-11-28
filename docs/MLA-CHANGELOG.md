@@ -2,6 +2,9 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-11-28 — Phone numbers in international format
+- Owner request: show numbers with the country code for callers abroad. 61 visible numbers on 18 pages (mostly Urdu pages and meta descriptions) changed from 0333-3621111 / 0300-8681692 to +92 333 362 1111 (primary) / +92 300 868 1692 (secondary). tel: links and schema were already +92. No other change.
+
 ## 2026-11-28 — eLawyers.pk profile added to Person sameAs
 - Owner request: link the eLawyers.pk profile across the ecosystem. Added https://elawyers.pk/lawyers/aqilnawaz to `sameAs` of the `#person` (Mian Aqil Nawaz) node in the JSON-LD of all 31 pages that define it. No visible change. Profile corrected the same day (name, photo, High Court Advocate, contact, cities, courts).
 - seo_check 0 issues.
