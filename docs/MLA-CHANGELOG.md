@@ -3,7 +3,7 @@
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
 ## 2026-11-29 — Name variants (owner request: search my name, fill gaps)
-- Google autocomplete turns 'mian aqil' into 'mian aqeel nawaz'; added Person alternateName [Mian Aqeel Nawaz, Aqil Nawaz, Aqeel Nawaz, میاں عاقل نواز] on all pages, and an 'Also written' line on /about/.
+- Google autocomplete turns 'mian aqil' into 'mian aqeel nawaz'; added Person alternateName [Mian Aqeel Nawaz, Aqil Nawaz, Aqeel Nawaz, میاں عاقل نواز] on all pages (hidden data only; owner kept visible name as 'Mian Aqil Nawaz').
 - Name searches checked 29 Nov (signed-in browser): mlabwp.com.pk #1 with the Business Profile panel for Mian Aqil Nawaz, Mian Aqil Nawaz Advocate, Aqil/Aqeel Nawaz advocate Bahawalpur, Mian Aqeel Nawaz, contact number, Urdu name. Gaps: LinkedIn not in top 8; Lahore firm mianlawassociates.pk at #2 for bare 'Mian Law Associates'; wrong legal.com.pk listing at #6 for 'Mian Law Associates Bahawalpur'.
 
 ## 2026-11-29 — Search-demand content (owner approved topics by MCQ)
