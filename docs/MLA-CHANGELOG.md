@@ -2,6 +2,16 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-11-28 — ChatGPT verification fixes (owner approved by MCQ)
+- Urdu NAB FAQ: added National Accountability (Amendment) Act 2026 (inflation-indexed threshold, s.9(b) bail, s.32A FCC appeal) — had been missed when the English page was updated.
+- English NAB page: s.32A appeal limited to a convicted person or PGA on the Chairman's direction.
+- Writ guide: service matters routed to departmental remedy and Punjab Service Tribunal (Art. 212); writ only in limited cases.
+- Property transfer guide: removed the disputed 'uniform 1%' stamp-duty claim (sources conflict on the urban rate); points to Article 23 and the current rate at registry.
+- 7 Urdu pages: footer 'Criminal Law' link now goes to /criminal-lawyer-bahawalpur/.
+- Cybercrime page title: 'Cyber Crime Lawyer Bahawalpur | PECA & NCCIA (ex-FIA) Cases — MLA'.
+- Review count 480+ -> 490+ (Google 502 on 28 Nov; cushion because count fell 500->486 on 19-21 Nov). seo_check expects 490.
+- Rejected ChatGPT claims (verified live): homepage counters already show real figures in HTML and to crawlers; canvas has no size attributes in HTML; GA loaded once; best-lawyer URL already redirects; GBP hours match.
+
 ## 2026-11-28 — Developer-spec fixes (owner approved by MCQ)
 - Constitutional page: Bench jurisdiction line corrected (districts, not divisions; Article 198; removed 'all government actions').
 - 15 legal guides: Article author and reviewedBy now #person (Mian Aqil Nawaz, Advocate High Court).
