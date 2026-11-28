@@ -55,6 +55,7 @@ correct, restructure or replace them, even during SEO or legal-accuracy work.
 - **Audit the live HTML** (`curl -s "https://mlabwp.com.pk/<page>?v=$(date +%s)"`), never search snippets, AI answers or cached copies. Those can lag by weeks.
   If an audit by the owner reports issues already fixed, show the live evidence and explain the cache lag.
 - **Legal accuracy covers every text block**: homepage cards, hidden/overlay panels, guide previews, FAQs and footers, not only the main pages.
+- Every audit: read every visible sentence that states law (cards, panels, FAQs, schema answers), not only main pages. Every 3 months, web-search each practice area for new amendments (the model's training data lags; e.g. NAB Amendment Act 2026 was missed until 28 Nov 2026).
 - Open legal items: see "Legal accuracy queue" in `docs/MLA-TECHNICAL-SEO-LOG.md`.
 
 ## Quick commands

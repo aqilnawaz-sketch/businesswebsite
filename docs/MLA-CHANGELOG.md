@@ -2,6 +2,13 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-11-28 — Developer-spec fixes (owner approved by MCQ)
+- Constitutional page: Bench jurisdiction line corrected (districts, not divisions; Article 198; removed 'all government actions').
+- 15 legal guides: Article author and reviewedBy now #person (Mian Aqil Nawaz, Advocate High Court).
+- Homepage: width/height added to 24 CSS-sized images (gallery strip left alone to avoid layout change).
+- llms.txt: lawyer-near-me page added. CLAUDE.md: legal-text and quarterly law-change audit rule.
+- Not applied: MLA-001 (locked paragraph, already accurate), MLA-008 (canvas is viewport-sized, claim false), hreflang on pages without Urdu counterparts.
+
 ## 2026-11-28 — NAB pages updated for National Accountability (Amendment) Act 2026
 - Source: NA Bill text (na.gov.pk/uploads/documents/69a98cc76716e_914.pdf); reported gazetted 5 Mar 2026. s.5(o) Rs 500m indexed to PBS inflation from 1 Jul 2022; s.9(b) bail by Accountability Court and HC under CrPC 439/496/497/498; new s.32A second appeal to FCC within 30 days.
 - NAB page body, key point and FAQ (visible + schema) updated; NAB/FIA arrest guide threshold and bail line updated; 'Expert' removed from guide descriptions. Owner approved 28 Nov 2026.
