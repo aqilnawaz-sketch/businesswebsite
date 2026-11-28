@@ -2,6 +2,15 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-11-29 — Search-demand content (owner approved topics by MCQ)
+- Based on GSC queries (10–28 Nov: succession/NADRA 164 impr pos 10.4; khula 163 impr pos 15.8; NCCIA/cyber 31 impr pos 11.6; LHC case status 45 impr pos 8.9) and Google autocomplete.
+- Succession guide: NADRA official fee (Rs 10,000 / 20,000; duplicate 5,000), NADRA's four conditions, official document list, decline certificate, Urdu summary box; new title/H1.
+- Khula guide: Step 5 corrected (no 'dissolved from date of decree'), Step 6 Union Council, papers needed, iddat/remarriage caution; new title/H1.
+- Cyber page + PECA guide: how to report to NCCIA (1799, complaint.nccia.gov.pk, office directory; Multan centre for South Punjab) and s.26A.
+- New guide /legal-guides/lhc-case-status-bahawalpur/ (16-point template; sources: lhc.gov.pk case management, bahawalpur.dc.lhc.gov.pk). Sitemap 43 URLs; llms.txt; guides index card + ItemList.
+- Guides index: Service Tribunal card moved from Family section to its own Service Matters section; stale 'guides being prepared' line removed.
+- Sources checked live 29 Nov 2026: succession.nadra.gov.pk, nccia.gov.pk, lhc.gov.pk.
+
 ## 2026-11-28 — ChatGPT verification fixes (owner approved by MCQ)
 - Urdu NAB FAQ: added National Accountability (Amendment) Act 2026 (inflation-indexed threshold, s.9(b) bail, s.32A FCC appeal) — had been missed when the English page was updated.
 - English NAB page: s.32A appeal limited to a convicted person or PGA on the Chairman's direction.
