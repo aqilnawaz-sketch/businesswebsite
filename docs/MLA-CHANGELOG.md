@@ -2,6 +2,10 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-11-29 — Name variants (owner request: search my name, fill gaps)
+- Google autocomplete turns 'mian aqil' into 'mian aqeel nawaz'; added Person alternateName [Mian Aqeel Nawaz, Aqil Nawaz, Aqeel Nawaz, میاں عاقل نواز] on all pages (hidden data only; owner kept visible name as 'Mian Aqil Nawaz').
+- Name searches checked 29 Nov (signed-in browser): mlabwp.com.pk #1 with the Business Profile panel for Mian Aqil Nawaz, Mian Aqil Nawaz Advocate, Aqil/Aqeel Nawaz advocate Bahawalpur, Mian Aqeel Nawaz, contact number, Urdu name. Gaps: LinkedIn not in top 8; Lahore firm mianlawassociates.pk at #2 for bare 'Mian Law Associates'; wrong legal.com.pk listing at #6 for 'Mian Law Associates Bahawalpur'.
+
 ## 2026-11-29 — Search-demand content (owner approved topics by MCQ)
 - Based on GSC queries (10–28 Nov: succession/NADRA 164 impr pos 10.4; khula 163 impr pos 15.8; NCCIA/cyber 31 impr pos 11.6; LHC case status 45 impr pos 8.9) and Google autocomplete.
 - Succession guide: NADRA official fee (Rs 10,000 / 20,000; duplicate 5,000), NADRA's four conditions, official document list, decline certificate, Urdu summary box; new title/H1.
