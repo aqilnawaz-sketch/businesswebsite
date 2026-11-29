@@ -2,6 +2,12 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-11-29 — Khula and FIA wording (Umer competitor report; owner approved by MCQ)
+- Family page title: "Khula &amp; Family Lawyer in Bahawalpur | Divorce, Custody &amp; Maintenance" (title, og, twitter, WebPage name). H1 unchanged. Reason: Bing 29 Nov, "khula lawyer Bahawalpur" Umer #1, MLA #4.
+- Cyber page title: "FIA &amp; Cyber Crime Lawyer Bahawalpur | PECA, NCCIA &amp; FIA Cases — MLA". Reason: Bing "FIA lawyer Bahawalpur" Umer #1, MLA #2.
+- Cyber page: new paragraph on what stays with the FIA after the 2025 PECA change (immigration, human smuggling and trafficking, certain corruption and money-laundering cases). Sources checked: Dawn (NCCIA notified under PECA s.51; FIA ceased as designated agency); FIA Annual Administration Report 2025.
+- Report: project doc claude/MLA-Competitor-Intelligence-Report-Umer-Malik-2026-11-29.md.
+
 ## 2026-11-29 — Fixes from ChatGPT audit #3 (owner approved by MCQ)
 - Writ guide: 'divisions' -> districts assigned by LHC (incl. Bahawalpur, Bahawalnagar, Rahim Yar Khan), check current arrangement.
 - Service Tribunal guide: PEEDA 2006 limits from official Punjab text (regulationswing.punjab.gov.pk): s.16(1) 30 days; s.19(1) 30 days; s.19(2) no decision in 60 days -> Tribunal within 90 days of filing.
