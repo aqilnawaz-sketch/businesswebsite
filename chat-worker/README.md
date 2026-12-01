@@ -1,47 +1,43 @@
-# MLA website assistant (chat bot) — back end
+# MLA website assistant (chat bot) — back end (FREE)
 
 This folder is **not published** on mlabwp.com.pk (`_config.yml` excludes it). It holds the small
-Cloudflare Worker that the website's chat button (`/mla-chat.js`) talks to.
+Cloudflare Worker that the website's chat box (`/mla-chat.js`) talks to.
+
+**Owner rule (1 Dec 2026): free services only.** The bot runs on the Cloudflare **Workers Free** plan
+with **Workers AI** (free allowance: 10,000 Neurons a day). On the free plan Cloudflare cannot charge;
+when the day's allowance runs out, the chat box tells visitors to call or WhatsApp, and it starts
+again the next day (reset 00:00 UTC = 5:00 AM Pakistan time). No API key and no payment card.
+Do **not** upgrade to Workers Paid for this bot.
 
 ## How it works
 1. A visitor types a question in the chat box (English or Urdu).
 2. `/mla-chat.js` sends the conversation to this Worker.
-3. The Worker picks the 6 most relevant passages **from the MLA website's own pages** (`kb.json`)
-   and asks Claude to answer only from them, as general information, under the rules in `worker.js`
+3. The Worker picks the 4 most relevant passages **from the MLA website's own pages** (`kb.json`)
+   and asks the AI model to answer only from them, as general information, under the rules in `worker.js`
    (no legal advice on the visitor's own case, no outcome promises, no invented citations,
    Advocate High Court only, fees discussed at consultation).
-4. "Book a consultation" opens WhatsApp (+92 333 362 1111) with the visitor's name, phone, city and
-   case type already typed. Nothing is stored on the website or in the Worker.
+4. "Book a consultation" opens WhatsApp (+92 333 362 1111) with the visitor's details typed in.
+   Nothing is stored on the website or in the Worker.
 
-Until the Worker is deployed and its address is put in `/mla-chat.js` (`CHAT_API`), the chat box
-works in **guided mode**: buttons for practice areas, office hours, location and booking, with no AI.
+Until the Worker's address is put in `/mla-chat.js` (`CHAT_API`), the chat box works in
+**guided mode** (buttons only, no AI).
 
-## One-time setup (owner approval needed: paid service + Cloudflare)
-1. **Anthropic API key**: create one at https://console.anthropic.com (Settings → API keys), add a
-   small prepaid credit, and set a monthly spend limit (e.g. USD 10).
-2. **Deploy the Worker** from a computer with Node.js:
-   ```bash
-   cd chat-worker
-   npx wrangler login                              # sign in with the MLA Cloudflare account
-   npx wrangler secret put ANTHROPIC_API_KEY       # paste the key when asked; it is never stored in GitHub
-   npx wrangler deploy                             # prints the address, e.g. https://mla-chat.<name>.workers.dev
-   ```
-3. Put that address in `/mla-chat.js`:  `var CHAT_API = 'https://mla-chat.<name>.workers.dev';`
-   and merge the change. The chat box switches from guided mode to AI answers.
-4. Recommended: Cloudflare dashboard → Security → WAF → Rate limiting rule for the Worker
-   (e.g. 30 requests per 10 minutes per IP) as a hard cap against abuse.
+## One-time setup in the browser (no Node.js needed) — use the MacBook
+1. Sign in at https://dash.cloudflare.com with the MLA Cloudflare account (aqilnawaz@gmail.com).
+2. **Workers & Pages → Create → Create Worker** (start from "Hello World"). Name it `mla-chat` → **Deploy**.
+3. **Edit code**: delete everything in `worker.js`, paste the whole of `dist/mla-chat-worker.js`
+   (one file, about 370 KB) → **Deploy**.
+4. Worker **Settings → Bindings → Add → Workers AI**, variable name `AI` → save / deploy.
+5. Copy the Worker address shown on its page (e.g. `https://mla-chat.<name>.workers.dev`) and send it
+   to Claude, who puts it in `CHAT_API` in `/mla-chat.js` through a pull request.
+
+(Alternative with Node.js: `cd chat-worker && npx wrangler login && npx wrangler deploy`.)
 
 ## After website content changes
 The bot only knows what the site says. After new guides/FAQs are merged:
-```bash
-python3 chat-worker/build_kb.py && (cd chat-worker && npx wrangler deploy)
-```
-
-## Cost (rough)
-Each answer sends about 3,000–4,000 words of site text plus the conversation to a Haiku-class model,
-so a few hundred chats a month should cost only a few US dollars. The spend limit in step 1 caps it.
+`python3 chat-worker/build_kb.py`, then paste the new `dist/mla-chat-worker.js` into the Worker again (step 3).
 
 ## Safety
-- Never commit the API key. This repository is public.
-- The Worker only accepts requests from mlabwp.com.pk (and localhost:8000 for testing).
+- No secrets are needed or stored. This repository is public.
+- The Worker only accepts requests from mlabwp.com.pk (and localhost:8000 for testing), max 20 questions per visitor per 10 minutes.
 - Visitors are told not to type CNIC numbers, FIR details or other confidential facts.

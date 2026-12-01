@@ -4,7 +4,9 @@ The bot may only answer from what the website already says (owner rule: no outsi
 legal content, no invented judgments). Run this after any page changes, then redeploy
 the worker:   python3 chat-worker/build_kb.py && (cd chat-worker && npx wrangler deploy)
 
-Output: chat-worker/kb.json  — a list of {url, title, lang, text} chunks.
+Output: chat-worker/kb.json  — a list of {url, title, lang, text} chunks, and
+        chat-worker/dist/mla-chat-worker.js — worker.js with kb.json built in, as ONE file
+        that can be pasted into the Cloudflare dashboard code editor (no Node.js needed).
 """
 import glob, html, json, os, re
 
@@ -63,3 +65,9 @@ for c in chunks:
 
 json.dump(out, open('chat-worker/kb.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'chunks,', sum(len(c['text']) for c in out), 'chars ->', 'chat-worker/kb.json')
+
+os.makedirs('chat-worker/dist', exist_ok=True)
+w = open('chat-worker/worker.js', encoding='utf-8').read()
+w = w.replace("import KB from './kb.json';", 'const KB = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';')
+open('chat-worker/dist/mla-chat-worker.js', 'w', encoding='utf-8').write(w)
+print('single-file worker -> chat-worker/dist/mla-chat-worker.js')

@@ -1,10 +1,12 @@
 # Cloudflare Worker for the MLA website assistant. Deploy steps: chat-worker/README.md
+# FREE: Workers Free plan + Workers AI free allowance (10,000 Neurons/day). No API key, no card.
 name = "mla-chat"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 
-[vars]
-# Claude model used for answers. Haiku is the low-cost choice for a website assistant.
-MODEL = "claude-haiku-5-5"
+[ai]
+binding = "AI"
 
-# The API key is NOT here. Set it once as a secret:  npx wrangler secret put ANTHROPIC_API_KEY
+[vars]
+# A model that stays available on the Workers FREE plan (Cloudflare changelog, 28 Jul 2026).
+MODEL = "@cf/google/gemma-4-26b-a4b-it"
