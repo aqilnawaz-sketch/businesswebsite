@@ -1,0 +1,10 @@
+# Cloudflare Worker for the MLA website assistant. Deploy steps: chat-worker/README.md
+name = "mla-chat"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Claude model used for answers. Haiku is the low-cost choice for a website assistant.
+MODEL = "claude-haiku-5-5"
+
+# The API key is NOT here. Set it once as a secret:  npx wrangler secret put ANTHROPIC_API_KEY
