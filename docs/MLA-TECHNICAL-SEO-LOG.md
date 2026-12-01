@@ -2,6 +2,8 @@
 
 Full first-round report: `docs/MLA-SEO-IMPLEMENTATION-REPORT-2026-11-10.md`.
 
+## 2026-12-01 — Chat box `/mla-chat.js` (deferred, injected after load; no change to page HTML content, titles or schema) + `chat-worker/` (excluded). Outstanding: owner deploys Worker and sets `CHAT_API`; rerun `chat-worker/build_kb.py` + redeploy after content changes; pre-existing 768 px horizontal scroll on homepage (967 px). See changelog. Awaiting merge.
+
 ## 2026-11-19 — Audit fixes: firm alternateName + LinkedIn sameAs (30 pages), YouTube/TikTok footer links (40), WhatsApp pre-fill (280), NCCIA wording in PECA descriptions, reviews heading (see changelog). Outstanding for owner: Search Console removals for /diary/ and /desk/; request indexing of https homepage (old http:// snippet still indexed); confirm GitHub Pages "Enforce HTTPS"; mark click_call/click_whatsapp as GA4 key events; PageSpeed mobile measurement. Awaiting merge.
 
 ## 2026-11-19 — Batch 1: homepage panels condensed, near-me retired, 3 new + 2 rebuilt guides, +18 FAQs, 3 Urdu pages with hreflang (see changelog). Awaiting merge.

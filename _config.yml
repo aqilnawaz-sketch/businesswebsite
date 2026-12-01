@@ -9,3 +9,5 @@ exclude:
   - promo-video/
   # Old static review list (6 names, "totalCount 6"): not used by any page; kept off the site (audit 28 Nov 2026).
   - data/
+  # Back end of the website chat assistant (Cloudflare Worker code and its knowledge file): not a web page.
+  - chat-worker/

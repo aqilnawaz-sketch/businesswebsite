@@ -2,6 +2,14 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-12-01 — Website assistant (chat box), owner chose by MCQ: AI bot, English + Urdu, leads to WhatsApp
+- New `/mla-chat.js`, loaded (defer) on the 43 pages that load `/mla-track.js`. "Ask MLA" button bottom-left (above the Call button on phones/tablets, so no overlap); panel in the site's dark/gold colours; English/اردو switch (RTL, Nastaliq font loaded only when Urdu is chosen).
+- Shows "general information only, not legal advice; don't type CNIC/FIR details" on every new chat. Menu: practice areas (nine, each linking to its page), office hours, location, online meeting, legal guides.
+- "Book a consultation": name, phone, city, type of case, online-meeting tick → opens WhatsApp +92 333 362 1111 with the details typed in (counted by the existing GA4 WhatsApp click). Nothing is stored on the site.
+- AI answers: `chat-worker/` (Cloudflare Worker, excluded from the site) answers only from the site's own pages (`kb.json`, built by `build_kb.py`) under the CLAUDE.md content rules. Key kept as a Cloudflare secret, never in the repo. Until the owner deploys it and fills `CHAT_API`, the box runs in guided mode (buttons only).
+- Checks: seo_check 0 issues; tested at 390/768/1366 px on /, /ur/, a practice page, a guide and an Urdu page: no overlap with Call/WhatsApp buttons; AI replies rendered as plain text (HTML in replies is not executed). Pre-existing: homepage scrolls sideways at 768 px (967 px wide) with or without the chat box — not fixed here.
+- **Awaiting authorization:** merge; Anthropic API key + spend limit (paid service); Cloudflare Worker deploy (see chat-worker/README.md).
+
 ## 2026-11-29 — Khula and FIA wording (Umer competitor report; owner approved by MCQ)
 - Family page title: "Khula &amp; Family Lawyer in Bahawalpur | Divorce, Custody &amp; Maintenance" (title, og, twitter, WebPage name). H1 unchanged. Reason: Bing 29 Nov, "khula lawyer Bahawalpur" Umer #1, MLA #4.
 - Cyber page title: "FIA &amp; Cyber Crime Lawyer Bahawalpur | PECA, NCCIA &amp; FIA Cases — MLA". Reason: Bing "FIA lawyer Bahawalpur" Umer #1, MLA #2.
