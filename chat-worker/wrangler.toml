@@ -15,3 +15,7 @@ binding = "AI"
 [vars]
 # A model that stays available on the Workers FREE plan (Cloudflare changelog, 28 Jul 2026).
 MODEL = "@cf/google/gemma-4-26b-a4b-it"
+
+# Logs in the Cloudflare dashboard (errors only are written by the code; visitor messages are never logged).
+[observability]
+enabled = true
