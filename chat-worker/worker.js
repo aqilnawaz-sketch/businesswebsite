@@ -163,11 +163,13 @@ export default {
     // 1) Gemma 4 with low reasoning (fast, leaves room for the answer), 2) Gemma 4 default with more room,
     // 3) Llama 4 Scout (no reasoning step, multilingual) as the backup.
     const main = env.MODEL || '@cf/google/gemma-4-26b-a4b-it';
-    const backup = env.FALLBACK_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct';
+    // Several different backups, so one model being retired by Cloudflare can never stop the bot.
+    const backups = (env.FALLBACK_MODELS || '@cf/meta/llama-4-scout-17b-16e-instruct,@cf/mistralai/mistral-small-3.1-24b-instruct,@cf/meta/llama-3.3-70b-instruct-fp8-fast')
+      .split(',').map((m) => m.trim()).filter(Boolean);
     const attempts = [
       { model: main, extra: { reasoning_effort: 'low' }, max: 1500 },
       { model: main, extra: {}, max: 3000 },
-      { model: backup, extra: {}, max: 700 },
+      ...backups.map((m) => ({ model: m, extra: {}, max: 700 })),
     ];
     const pick = (out) => {
       if (!out) return '';

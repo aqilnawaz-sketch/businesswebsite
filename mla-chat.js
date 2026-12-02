@@ -306,8 +306,19 @@
     waiting = true;
     var typing = el('div', { class: 'm b', text: t('thinking') });
     log.appendChild(typing); scroll();
-    fetch(CHAT_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: st.lang, messages: st.hist }) })
-      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+    // one automatic retry (after 1.5 s) on a network or server error, so a brief hiccup is never shown to the visitor
+    function call(tries) {
+      return fetch(CHAT_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: st.lang, messages: st.hist }) })
+        .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+        .then(function (res) {
+          if (tries > 0 && res.s !== 200 && res.s !== 429) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return call(tries - 1); });
+          return res;
+        }, function (e) {
+          if (tries > 0) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return call(tries - 1); });
+          throw e;
+        });
+    }
+    call(1)
       .then(function (res) {
         typing.remove();
         if (res.s === 200 && res.j.reply) {

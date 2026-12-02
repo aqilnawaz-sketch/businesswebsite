@@ -1,0 +1,58 @@
+# Daily health check for the website chat bot (Ask MLA at chat.mlabwp.com.pk).
+# If the bot cannot answer, this opens a GitHub issue assigned to the owner (GitHub emails him),
+# so a Cloudflare model change or outage is noticed the same day. Free: GitHub Actions on a public repo.
+name: Chat bot check
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # every day 07:17 Pakistan time
+  push:
+    branches: [main]
+    paths: ["chat-worker/**"]
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Cloudflare to deploy (only after a bot change)
+        if: github.event_name == 'push'
+        run: sleep 150
+
+      - name: Ask the bot a test question (English and Urdu)
+        id: ask
+        run: |
+          ok=1
+          for body in \
+            '{"lang":"en","messages":[{"role":"user","content":"What are your office hours?"}]}' \
+            '{"lang":"ur","messages":[{"role":"user","content":"دفتری اوقات کیا ہیں؟"}]}'; do
+            reply=""
+            for try in 1 2; do
+              out=$(curl -s -m 120 -X POST https://chat.mlabwp.com.pk \
+                -H "Content-Type: application/json" -H "Origin: https://mlabwp.com.pk" -d "$body" || true)
+              reply=$(echo "$out" | python3 -c 'import sys,json
+          try: print((json.load(sys.stdin).get("reply") or "").strip()[:200])
+          except Exception: print("")')
+              [ -n "$reply" ] && break
+              sleep 20
+            done
+            echo "Reply: ${reply:-<none>} (raw: ${out:0:200})"
+            [ -z "$reply" ] && ok=0
+          done
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+
+      - name: Report a problem to the owner
+        if: steps.ask.outputs.ok != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Chat bot not answering (Ask MLA)"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[0].number')
+          msg="The daily check on $(date -u '+%Y-%m-%d %H:%M UTC') got no answer from https://chat.mlabwp.com.pk. Visitors see 'call or WhatsApp' instead of an answer. Likely causes: a Cloudflare AI model was retired or changed, the free daily allowance ran out, or a failed deploy. Ask Claude to check the Worker logs (Cloudflare > Workers > mla-chat > Observability). Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$msg";
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --assignee aqilnawaz-sketch --body "$msg"; fi
+          exit 1
