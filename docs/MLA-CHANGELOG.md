@@ -2,6 +2,11 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-12-02 — Chat bot fix: empty answers + Urdu phone number
+- Live test after PR #66: the Worker answered 200 with an empty reply. Gemma 4 on Workers AI is a reasoning model (reasoning on by default) and used up max_tokens 450 before writing the answer. Now: max_tokens 2000 for Gemma, all known output shapes read, automatic fallback to `@cf/meta/llama-3.1-8b-instruct` if the answer is still empty, and a short log line on failure (no visitor text logged).
+- Urdu: phone numbers kept left-to-right (Call button and answers).
+- Note: reasoning tokens use more of the free daily allowance (10,000 Neurons), so fewer chats fit per day; when it runs out visitors are told to call/WhatsApp.
+
 ## 2026-12-02 — Chat bot: eye-catching AI icon + AI disclaimer (English / اردو) (owner request 2 Dec 2026)
 - Launcher: round gold medallion (speech bubble with scales of justice), soft pulse ring (off for reduced-motion users), "AI" badge, pill-shaped "Ask MLA" label; phones show the medallion only, above the Call button.
 - One-time teaser bubble after 6 s, once per browser session, AI mode only: "Have a legal question? Ask our AI assistant — in English or Urdu." / Urdu. Closes with ×, hides after 15 s.
