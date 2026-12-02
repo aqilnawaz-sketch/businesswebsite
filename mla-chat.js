@@ -63,7 +63,8 @@
       bookAfter: 'For advice on your own matter, book a consultation with Mian Aqil Nawaz.',
       placeholder: 'Type your question…', send: 'Send', close: 'Close chat', reset: 'New chat',
       thinking: 'Typing…',
-      err: 'Sorry, the assistant is not available right now. Please call or WhatsApp +92 333 362 1111.',
+      err: 'Sorry, the assistant is taking too long to answer right now. You can pick a topic below, or call or WhatsApp +92 333 362 1111.',
+      slow: 'Still preparing your answer…',
       busy: 'Too many messages in a short time. Please wait a few minutes, or call +92 333 362 1111.',
       formTitle: 'Book a consultation', name: 'Your name', phone: 'Phone / WhatsApp number', city: 'City', area: 'Type of case',
       other: 'Other / not sure', onlineChk: 'I prefer an online (video/phone) meeting', submit: 'Continue on WhatsApp', cancel: 'Back',
@@ -92,7 +93,8 @@
       bookAfter: 'اپنے معاملے پر مشورے کے لیے میاں عاقل نواز سے ملاقات طے کریں۔',
       placeholder: 'اپنا سوال لکھیں…', send: 'بھیجیں', close: 'بند کریں', reset: 'نئی گفتگو',
       thinking: 'لکھا جا رہا ہے…',
-      err: 'معذرت، اس وقت معاون دستیاب نہیں۔ براہِ کرم 0333-3621111 پر کال یا واٹس ایپ کریں۔',
+      err: 'معذرت، اس وقت جواب آنے میں دیر ہو رہی ہے۔ نیچے سے کوئی موضوع منتخب کریں، یا 0333-3621111 پر کال یا واٹس ایپ کریں۔',
+      slow: 'جواب تیار ہو رہا ہے…',
       busy: 'تھوڑے وقت میں بہت زیادہ پیغامات۔ چند منٹ انتظار کریں یا 0333-3621111 پر کال کریں۔',
       formTitle: 'ملاقات طے کریں', name: 'آپ کا نام', phone: 'فون / واٹس ایپ نمبر', city: 'شہر', area: 'مقدمے کی قسم',
       other: 'دیگر / معلوم نہیں', onlineChk: 'میں آن لائن (ویڈیو/فون) ملاقات چاہتا/چاہتی ہوں', submit: 'واٹس ایپ پر جاری رکھیں', cancel: 'واپس',
@@ -306,30 +308,43 @@
     waiting = true;
     var typing = el('div', { class: 'm b', text: t('thinking') });
     log.appendChild(typing); scroll();
-    // one automatic retry (after 1.5 s) on a network or server error, so a brief hiccup is never shown to the visitor
+    // Wait at most 25 s in total. One automatic retry only for a quick network or server hiccup;
+    // a slow AI is never retried (that doubled the wait). On failure the visitor gets the topic buttons, not a dead end.
+    var started = Date.now(), LIMIT = 25000;
+    var slowTimer = setTimeout(function () { typing.textContent = t('slow'); }, 8000);
     function call(tries) {
-      return fetch(CHAT_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: st.lang, messages: st.hist }) })
+      var left = LIMIT - (Date.now() - started);
+      if (left < 3000) return Promise.reject(new Error('timeout'));
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, left) : 0;
+      return fetch(CHAT_API, { method: 'POST', signal: ctl ? ctl.signal : undefined, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: st.lang, messages: st.hist }) })
         .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
         .then(function (res) {
-          if (tries > 0 && res.s !== 200 && res.s !== 429) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return call(tries - 1); });
+          clearTimeout(timer);
+          if (tries > 0 && res.s !== 200 && res.s !== 429 && res.s !== 504) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return call(tries - 1); });
           return res;
         }, function (e) {
-          if (tries > 0) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return call(tries - 1); });
+          clearTimeout(timer);
+          if (tries > 0 && !(e && e.name === 'AbortError')) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return call(tries - 1); });
           throw e;
         });
     }
+    function failed(busy) {
+      st.hist.pop();
+      push({ who: 'b', text: busy ? t('busy') : t('err') });
+      if (!busy) push({ who: 'menu' });
+    }
     call(1)
       .then(function (res) {
-        typing.remove();
+        clearTimeout(slowTimer); typing.remove();
         if (res.s === 200 && res.j.reply) {
           st.hist.push({ role: 'assistant', content: res.j.reply });
           push({ who: 'b', text: res.j.reply });
         } else {
-          st.hist.pop();
-          push({ who: 'b', text: res.s === 429 ? t('busy') : t('err') });
+          failed(res.s === 429);
         }
       })
-      .catch(function () { typing.remove(); st.hist.pop(); push({ who: 'b', text: t('err') }); })
+      .catch(function () { clearTimeout(slowTimer); typing.remove(); failed(false); })
       .then(function () { waiting = false; save(); if (input) input.focus(); });
   }
 
