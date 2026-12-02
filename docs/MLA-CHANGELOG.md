@@ -2,6 +2,13 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-12-02 — Chat bot: eye-catching AI icon + AI disclaimer (English / اردو) (owner request 2 Dec 2026)
+- Launcher: round gold medallion (speech bubble with scales of justice), soft pulse ring (off for reduced-motion users), "AI" badge, pill-shaped "Ask MLA" label; phones show the medallion only, above the Call button.
+- One-time teaser bubble after 6 s, once per browser session, AI mode only: "Have a legal question? Ask our AI assistant — in English or Urdu." / Urdu. Closes with ×, hides after 15 s.
+- AI disclaimer at the top of every new chat (EN/UR): AI-generated from publicly available information, mainly this website; general and tentative; may be incomplete, out of date or inaccurate; not legal advice; no lawyer–client relationship; confirm at a consultation before acting; no CNIC/FIR/confidential details. Short permanent line under the input: "AI-generated · General information only · Not legal advice · Please verify at a consultation".
+- Header shows "MLA AI Assistant" in AI mode. Guided mode (no CHAT_API) keeps the old look minus the AI badge/teaser.
+- Checks: seo_check 0 issues; screenshots at 1280 and 390 px, English and Urdu.
+
 ## 2026-12-01 — Chat bot switched to FREE AI (owner: "always use free, else delete the bot option")
 - `chat-worker/` now uses Cloudflare Workers AI on the Workers Free plan (10,000 Neurons/day free; free plan cannot be billed). Model `@cf/google/gemma-4-26b-a4b-it` (listed as still available on Workers Free, Cloudflare changelog 28 Jul 2026). Anthropic API removed: no key, no payment.
 - When the daily free allowance is used up, the chat box shows "call or WhatsApp 0333-3621111"; buttons and booking keep working.

@@ -45,9 +45,12 @@
 
   var T = {
     en: {
-      launcher: 'Ask MLA', title: 'MLA Assistant', sub: 'Mian Aqil Nawaz, Advocate High Court',
+      launcher: 'Ask MLA', launcherAi: 'Ask MLA', title: 'MLA Assistant', titleAi: 'MLA AI Assistant', sub: 'Mian Aqil Nawaz, Advocate High Court',
+      teaser: 'Have a legal question? Ask our AI assistant — in English or Urdu.', teaserX: 'Hide',
       hello: 'Assalam o Alaikum! I can share general information from this website and help you book a consultation with Mian Aqil Nawaz, Advocate High Court.',
-      helloAi: ' Ask your question in English or Urdu.',
+      helloAi: ' Ask your question in English or Urdu and get a quick, free general answer.',
+      noteAi: 'Please read: answers here are generated automatically by artificial intelligence (AI) from publicly available information, mainly this website. They are general and tentative, may be incomplete, out of date or inaccurate, and are not legal advice. This chat does not create a lawyer–client relationship. Laws and court practice change, so please confirm anything important with Mian Aqil Nawaz, Advocate High Court, at a consultation before you act. Please don’t type CNIC numbers, FIR details or other confidential facts here.',
+      aiLine: 'AI-generated · General information only · Not legal advice · Please verify at a consultation',
       note: 'General information only, not legal advice. Please don’t type CNIC numbers, FIR details or other confidential facts here.',
       areas: 'Practice areas', hours: 'Office hours', where: 'Location', online: 'Online meeting', guides: 'Legal guides', book: 'Book a consultation',
       hoursTxt: 'Office hours: Monday–Saturday 7:30 AM–11:30 PM, Sunday 11:30 AM–11:30 PM. WhatsApp messages are received 24 hours.',
@@ -71,9 +74,12 @@
       call: 'Call', lang: 'اردو'
     },
     ur: {
-      launcher: 'MLA سے پوچھیں', title: 'MLA معاون', sub: 'میاں عاقل نواز، ایڈووکیٹ ہائی کورٹ',
+      launcher: 'MLA سے پوچھیں', launcherAi: 'MLA سے پوچھیں', title: 'MLA معاون', titleAi: 'MLA اے آئی معاون', sub: 'میاں عاقل نواز، ایڈووکیٹ ہائی کورٹ',
+      teaser: 'کوئی قانونی سوال ہے؟ ہمارے اے آئی معاون سے پوچھیں — اردو یا انگریزی میں۔', teaserX: 'بند کریں',
       hello: 'السلام علیکم! میں اس ویب سائٹ سے عمومی معلومات دے سکتا ہوں اور میاں عاقل نواز، ایڈووکیٹ ہائی کورٹ سے ملاقات طے کرنے میں مدد کر سکتا ہوں۔',
-      helloAi: ' اپنا سوال اردو یا انگریزی میں لکھیں۔',
+      helloAi: ' اپنا سوال اردو یا انگریزی میں لکھیں اور فوری، مفت عمومی جواب حاصل کریں۔',
+      noteAi: 'براہِ کرم پڑھ لیں: یہاں دیے گئے جوابات مصنوعی ذہانت (AI) کے ذریعے عوامی طور پر دستیاب معلومات، بنیادی طور پر اسی ویب سائٹ، سے خودکار طور پر تیار ہوتے ہیں۔ یہ عمومی اور عارضی نوعیت کے ہیں، نامکمل، پرانے یا غلط ہو سکتے ہیں، اور قانونی مشورہ نہیں ہیں۔ اس گفتگو سے وکیل اور مؤکل کا تعلق قائم نہیں ہوتا۔ قوانین اور عدالتی طریقۂ کار بدلتے رہتے ہیں، اس لیے کوئی بھی قدم اٹھانے سے پہلے اہم بات کی تصدیق میاں عاقل نواز، ایڈووکیٹ ہائی کورٹ سے ملاقات میں ضرور کر لیں۔ براہِ کرم یہاں شناختی کارڈ نمبر، ایف آئی آر کی تفصیل یا کوئی خفیہ بات نہ لکھیں۔',
+      aiLine: 'AI سے تیار کردہ · صرف عمومی معلومات · قانونی مشورہ نہیں · ملاقات میں تصدیق کریں',
       note: 'یہ صرف عمومی معلومات ہیں، قانونی مشورہ نہیں۔ براہِ کرم یہاں شناختی کارڈ نمبر، ایف آئی آر کی تفصیل یا کوئی خفیہ بات نہ لکھیں۔',
       areas: 'شعبہ جات', hours: 'دفتری اوقات', where: 'پتہ', online: 'آن لائن ملاقات', guides: 'قانونی رہنمائی', book: 'ملاقات طے کریں',
       hoursTxt: 'دفتری اوقات: پیر تا ہفتہ صبح 7:30 سے رات 11:30، اتوار صبح 11:30 سے رات 11:30۔ واٹس ایپ پیغامات چوبیس گھنٹے موصول ہوتے ہیں۔',
@@ -107,10 +113,21 @@
 
   // ---------- styles ----------
   var css = [
-    '#mlac-btn{position:fixed;left:24px;bottom:24px;z-index:850;display:flex;align-items:center;gap:9px;background:#140c06;color:#c9a444;border:1px solid #c9a444;font-family:Cinzel,serif;font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px 11px 12px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.45);transition:transform .2s}',
-    '#mlac-btn:hover,#mlac-btn:focus-visible{transform:translateY(-2px)}',
-    '#mlac-btn svg{width:18px;height:18px;flex:none}',
-    '#mlac{position:fixed;left:24px;bottom:84px;z-index:851;width:370px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 110px);display:none;flex-direction:column;background:#140c06;color:#f0e4cc;border:1px solid rgba(201,164,68,.45);box-shadow:0 12px 48px rgba(0,0,0,.6);font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;line-height:1.45}',
+    '#mlac-btn{position:fixed;left:24px;bottom:24px;z-index:850;display:flex;align-items:center;gap:10px;background:#140c06;color:#e0c060;border:1px solid #c9a444;border-radius:40px;font-family:Cinzel,serif;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:6px 18px 6px 6px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 3px rgba(201,164,68,.15);transition:transform .2s,box-shadow .2s}',
+    '#mlac-btn:hover,#mlac-btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 0 4px rgba(201,164,68,.3)}',
+    '#mlac-btn .ic{position:relative;width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#140c06;background:radial-gradient(circle at 30% 25%,#f7e08a,#d4af37 55%,#9c7a22);box-shadow:inset 0 0 0 2px rgba(20,12,6,.35)}',
+    '#mlac-btn .ic svg{width:24px;height:24px}',
+    '#mlac-btn .ic::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(224,192,96,.7);animation:mlacPulse 2.4s ease-out infinite}',
+    '#mlac-btn .ai{position:absolute;top:-5px;right:-7px;background:#140c06;color:#e0c060;border:1px solid #c9a444;border-radius:9px;font:700 9px/1 Arial,sans-serif;letter-spacing:.04em;padding:3px 4px}',
+    '@keyframes mlacPulse{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.45);opacity:0}}',
+    '#mlac-tip{position:fixed;left:24px;bottom:86px;z-index:849;max-width:250px;background:#f7efd9;color:#140c06;border:1px solid #c9a444;border-radius:10px;padding:10px 30px 10px 12px;font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer}',
+    '#mlac-tip::after{content:"";position:absolute;left:26px;bottom:-7px;width:12px;height:12px;background:#f7efd9;border-right:1px solid #c9a444;border-bottom:1px solid #c9a444;transform:rotate(45deg)}',
+    '#mlac-tip[dir=rtl]{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",Tahoma,serif;font-size:14px;line-height:1.9;padding:10px 12px 10px 30px}',
+    '#mlac-tip button{position:absolute;top:4px;right:6px;background:none;border:0;color:#6b5330;font-size:16px;cursor:pointer;padding:2px 4px}',
+    '#mlac-tip[dir=rtl] button{right:auto;left:6px}',
+    '#mlac .ai-line{padding:6px 10px 0;font-size:.78rem;color:#a08a6e;text-align:center;border-top:1px solid rgba(201,164,68,.15)}',
+    '#mlac .m.n.ai{color:#d8c7a6;border-style:solid;border-color:rgba(201,164,68,.4);background:rgba(201,164,68,.05)}',
+    '#mlac{position:fixed;left:24px;bottom:92px;z-index:851;width:370px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 110px);display:none;flex-direction:column;background:#140c06;color:#f0e4cc;border:1px solid rgba(201,164,68,.45);box-shadow:0 12px 48px rgba(0,0,0,.6);font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;line-height:1.45}',
     '#mlac.open{display:flex}',
     '#mlac *{box-sizing:border-box}',
     '#mlac .h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(201,164,68,.25);background:#1c120a}',
@@ -142,10 +159,10 @@
     '#mlac .err{color:#e8a87c;font-size:.9rem}',
     '#mlac[dir=rtl]{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",Tahoma,serif;font-size:15px;line-height:2}',
     /* phones/tablets: sit above the Call button (some pages move it to the bottom-left) */
-    '@media(max-width:860px){#mlac-btn{left:16px;bottom:76px;padding:10px}#mlac-btn span{display:none}}',
+    '@media(max-width:860px){#mlac-btn{left:16px;bottom:76px;padding:5px}#mlac-btn .lb{display:none}#mlac-tip{left:16px;bottom:138px;max-width:min(250px,calc(100vw - 32px))}}',
     '@media(max-width:640px){#mlac{left:8px;right:8px;bottom:132px;width:auto;max-width:none;height:auto;top:64px;max-height:none}}',
-    '@media(prefers-reduced-motion:reduce){#mlac-btn{transition:none}}',
-    '@media print{#mlac,#mlac-btn{display:none!important}}'
+    '@media(prefers-reduced-motion:reduce){#mlac-btn{transition:none}#mlac-btn .ic::after{animation:none;opacity:0}}',
+    '@media print{#mlac,#mlac-btn,#mlac-tip{display:none!important}}'
   ].join('');
   var style = document.createElement('style');
   style.textContent = css;
@@ -186,7 +203,8 @@
   }
 
   // ---------- DOM ----------
-  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>';
+  // gold medallion: speech bubble with the scales of justice, plus a small "AI" badge when AI answers are on
+  var icon = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h17v11.5H9.5l-4.5 4v-4H3.5z"/><path d="M12 7v6.5M9 13.5h6M8 8.5h8"/><path d="M8 8.5l-1.6 3h3.2zM16 8.5l-1.6 3h3.2z"/></svg>' + (AI ? '<b class="ai">AI</b>' : '') + '</span>';
   var btn = el('button', { id: 'mlac-btn', type: 'button', 'aria-haspopup': 'dialog', 'aria-controls': 'mlac', 'aria-expanded': 'false' });
   var box = el('div', { id: 'mlac', role: 'dialog', 'aria-modal': 'false' });
   var log, input, bar;
@@ -196,13 +214,11 @@
     box.setAttribute('dir', st.lang === 'ur' ? 'rtl' : 'ltr');
     box.setAttribute('lang', st.lang);
     box.setAttribute('aria-label', t('title'));
-    btn.innerHTML = icon + '<span></span>';
-    btn.querySelector('span').textContent = t('launcher');
-    btn.setAttribute('aria-label', t('launcher'));
+    label();
     if (st.lang === 'ur') loadUrduFont();
 
     var head = el('div', { class: 'h' }, [
-      el('div', null, [el('b', { text: t('title') }), el('small', { text: t('sub') })]),
+      el('div', null, [el('b', { text: AI ? t('titleAi') : t('title') }), el('small', { text: t('sub') })]),
       el('span', { class: 'sp' }),
       el('button', { class: 'ib', type: 'button', text: t('lang'), lang: st.lang === 'ur' ? 'en' : 'ur', onclick: function () { st.lang = st.lang === 'ur' ? 'en' : 'ur'; st.msgs = []; st.hist = []; save(); build(); } }),
       el('button', { class: 'ib', type: 'button', 'aria-label': t('reset'), title: t('reset'), text: '↺', onclick: function () { st.msgs = []; st.hist = []; save(); build(); } }),
@@ -225,12 +241,18 @@
       box.appendChild(form);
     }
     box.appendChild(bar);
+    if (AI) box.appendChild(el('div', { class: 'ai-line', text: t('aiLine') }));
     scroll();
+  }
+  function label() {
+    btn.innerHTML = icon + '<span class="lb"></span>';
+    btn.querySelector('.lb').textContent = AI ? t('launcherAi') : t('launcher');
+    btn.setAttribute('aria-label', AI ? t('titleAi') : t('launcher'));
   }
 
   function greet() {
     push({ who: 'b', text: t('hello') + (AI ? t('helloAi') : '') }, true);
-    push({ who: 'n', text: t('note') }, true);
+    push({ who: AI ? 'n ai' : 'n', text: AI ? t('noteAi') : t('note') }, true);
     push({ who: 'menu' }, true);
   }
 
@@ -350,6 +372,7 @@
     document.head.appendChild(el('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap' }));
   }
   function open() {
+    hideTip(true);
     if (!box.firstChild) build();
     box.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
@@ -365,12 +388,30 @@
   btn.addEventListener('click', function () { box.classList.contains('open') ? close() : open(); });
   box.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
+  // ---------- one-time teaser bubble (AI mode only; once per browser tab session) ----------
+  var tip = null, TIPKEY = 'mla-chat-tip';
+  function hideTip(remember) {
+    if (tip) { tip.remove(); tip = null; }
+    if (remember) { try { sessionStorage.setItem(TIPKEY, '1'); } catch (e) {} }
+  }
+  function showTip() {
+    var seen = false; try { seen = !!sessionStorage.getItem(TIPKEY); } catch (e) {}
+    if (!AI || seen || box.classList.contains('open')) return;
+    tip = el('div', { id: 'mlac-tip', role: 'status', dir: st.lang === 'ur' ? 'rtl' : 'ltr', lang: st.lang, onclick: function () { open(); } }, [
+      t('teaser'),
+      el('button', { type: 'button', 'aria-label': t('teaserX'), title: t('teaserX'), text: '×', onclick: function (e) { e.stopPropagation(); hideTip(true); } })
+    ]);
+    if (st.lang === 'ur') loadUrduFont();
+    document.body.appendChild(tip);
+    try { sessionStorage.setItem(TIPKEY, '1'); } catch (e) {}
+    setTimeout(function () { hideTip(false); }, 15000);
+  }
+
   function mount() {
-    btn.innerHTML = icon + '<span></span>';
-    btn.querySelector('span').textContent = t('launcher');
-    btn.setAttribute('aria-label', t('launcher'));
+    label();
     document.body.appendChild(btn);
     document.body.appendChild(box);
+    setTimeout(showTip, 6000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
