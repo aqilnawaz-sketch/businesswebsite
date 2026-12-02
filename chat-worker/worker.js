@@ -153,22 +153,36 @@ export default {
     const system = RULES + '\n\nFIRM FACTS:\n' + FIRM_FACTS +
       `\n\nLANGUAGE: ${lang}\n\nWEBSITE PASSAGES (the only legal information you may use):\n${passages || '(none matched)'}`;
 
+    // Reasoning models (Gemma 4) spend tokens "thinking" before answering, so allow enough room,
+    // read every known output shape, and fall back to a plain instruct model if the answer is empty.
+    const models = [env.MODEL || '@cf/google/gemma-4-26b-a4b-it', env.FALLBACK_MODEL || '@cf/meta/llama-3.1-8b-instruct'];
+    const pick = (out) => {
+      if (!out) return '';
+      if (typeof out === 'string') return out;
+      if (typeof out.response === 'string') return out.response;
+      if (out.result && typeof out.result.response === 'string') return out.result.response;
+      const ch = out.choices && out.choices[0];
+      if (ch && ch.message && typeof ch.message.content === 'string') return ch.message.content;
+      if (ch && typeof ch.text === 'string') return ch.text;
+      if (typeof out.output_text === 'string') return out.output_text;
+      return '';
+    };
     let reply = '';
-    try {
-      const out = await env.AI.run(env.MODEL || '@cf/google/gemma-4-26b-a4b-it', {
-        messages: [{ role: 'system', content: system }, ...msgs],
-        max_tokens: 450,
-        temperature: 0.2,
-      });
-      reply = typeof out === 'string' ? out
-        : out && typeof out.response === 'string' ? out.response
-        : out && out.choices && out.choices[0] && out.choices[0].message ? out.choices[0].message.content
-        : '';
-    } catch (e) {
-      // daily free allowance used up, or the model is unavailable
-      return json({ error: 'upstream' }, 502, origin);
+    for (const model of models) {
+      try {
+        const out = await env.AI.run(model, {
+          messages: [{ role: 'system', content: system }, ...msgs],
+          max_tokens: model.includes('gemma') ? 2000 : 600,
+          temperature: 0.2,
+        });
+        reply = String(pick(out) || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+        if (!reply) console.log('empty reply', model, JSON.stringify(out).slice(0, 400));
+      } catch (e) {
+        console.log('model error', model, String(e).slice(0, 300));
+      }
+      if (reply) break;
     }
-    reply = String(reply || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+    if (!reply) return json({ error: 'upstream' }, 502, origin);
     return json({ reply: reply || '' }, 200, origin);
   },
 };

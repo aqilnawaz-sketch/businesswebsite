@@ -6,7 +6,7 @@
      Until its address is filled in below, the box runs in guided mode (buttons only, no AI). */
 (function () {
   'use strict';
-  var CHAT_API = 'https://mla-chat.aqilnawaz.workers.dev'; // Cloudflare Worker (free Workers AI), auto-deployed from chat-worker/ on every merge to main
+  var CHAT_API = 'https://chat.mlabwp.com.pk'; // Cloudflare Worker (free Workers AI) on our own subdomain, rate-limited; auto-deployed from chat-worker/ on every merge to main
   var WA = '923333621111';
   var TEL = '+923333621111';
   var KEY = 'mla-chat-v1';
@@ -195,7 +195,7 @@
         re.lastIndex = last;
         continue;
       }
-      frag.appendChild(el('a', { href: 'tel:' + TEL, text: m[2] }));
+      frag.appendChild(el('a', { href: 'tel:' + TEL, text: m[2], dir: 'ltr' })); // keep the number left-to-right inside Urdu text
       last = m.index + m[0].length;
     }
     frag.appendChild(document.createTextNode(clean.slice(last)));
@@ -233,7 +233,7 @@
 
     bar = el('div', { class: 'ft' }, [
       el('button', { class: 'chip g', type: 'button', text: t('book'), onclick: showForm }),
-      el('a', { class: 'chip', href: 'tel:' + TEL, text: t('call') + ' 0333-3621111' })
+      el('a', { class: 'chip', href: 'tel:' + TEL }, [t('call') + ' ', el('span', { dir: 'ltr', text: '0333-3621111' })])
     ]);
     if (AI) {
       input = el('input', { type: 'text', maxlength: '600', placeholder: t('placeholder'), 'aria-label': t('placeholder'), autocomplete: 'off' });

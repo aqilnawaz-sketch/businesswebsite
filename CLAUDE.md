@@ -5,6 +5,10 @@ production branch to https://mlabwp.com.pk. `_config.yml` `exclude:` keeps docs/
 notes OFF the website (since 11 Nov 2026; .nojekyll removed). They are still visible in the public GitHub repository, so never commit secrets.
 Any new internal file or folder must be added to `exclude:` in `_config.yml`.
 
+> **Internal notes moved (2 Dec 2026, owner decision):** the `docs/` folder now lives in the PRIVATE repository
+> `aqilnawaz-sketch/mla-website-notes` (same file names under `docs/`). Attach that repository too when working on the site;
+> every `docs/...` path below refers to it. Never add strategy, audits, keyword maps or competitor notes back to this public repository.
+
 ## Read before changing anything
 1. `docs/MLA-BUSINESS-IDENTITY.md`: the approved name, address, phone, people and review count. Never deviate.
 2. `docs/MLA-SEO-MASTER-PROTOCOL.md`: the standing rules: design freeze, the nine practice pages, content and schema rules.
