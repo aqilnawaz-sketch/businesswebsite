@@ -159,7 +159,16 @@ export default {
 
     // Reasoning models (Gemma 4) spend tokens "thinking" before answering, so allow enough room,
     // read every known output shape, and fall back to a plain instruct model if the answer is empty.
-    const models = [env.MODEL || '@cf/google/gemma-4-26b-a4b-it', env.FALLBACK_MODEL || '@cf/meta/llama-3.1-8b-instruct'];
+    // Attempts in order (all free Workers AI models listed in the account on 2 Dec 2026):
+    // 1) Gemma 4 with low reasoning (fast, leaves room for the answer), 2) Gemma 4 default with more room,
+    // 3) Llama 4 Scout (no reasoning step, multilingual) as the backup.
+    const main = env.MODEL || '@cf/google/gemma-4-26b-a4b-it';
+    const backup = env.FALLBACK_MODEL || '@cf/meta/llama-4-scout-17b-16e-instruct';
+    const attempts = [
+      { model: main, extra: { reasoning_effort: 'low' }, max: 1500 },
+      { model: main, extra: {}, max: 3000 },
+      { model: backup, extra: {}, max: 700 },
+    ];
     const pick = (out) => {
       if (!out) return '';
       if (typeof out === 'string') return out;
@@ -172,17 +181,18 @@ export default {
       return '';
     };
     let reply = '';
-    for (const model of models) {
+    for (const a of attempts) {
       try {
-        const out = await env.AI.run(model, {
+        const out = await env.AI.run(a.model, {
           messages: [{ role: 'system', content: system }, ...msgs],
-          max_tokens: model.includes('gemma') ? 2000 : 600,
+          max_tokens: a.max,
           temperature: 0.2,
+          ...a.extra,
         });
         reply = String(pick(out) || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-        if (!reply) console.log('empty reply', model, JSON.stringify(out).slice(0, 400));
+        if (!reply) console.log('empty reply', a.model, JSON.stringify(a.extra), JSON.stringify(out).slice(0, 300));
       } catch (e) {
-        console.log('model error', model, String(e).slice(0, 300));
+        console.log('model error', a.model, JSON.stringify(a.extra), String(e).slice(0, 300));
       }
       if (reply) break;
     }
