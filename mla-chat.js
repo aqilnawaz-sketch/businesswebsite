@@ -6,7 +6,7 @@
      Until its address is filled in below, the box runs in guided mode (buttons only, no AI). */
 (function () {
   'use strict';
-  var CHAT_API = ''; // e.g. 'https://mla-chat.<name>.workers.dev' — see chat-worker/README.md
+  var CHAT_API = 'https://mla-chat.aqilnawaz.workers.dev'; // Cloudflare Worker (free Workers AI), auto-deployed from chat-worker/ on every merge to main
   var WA = '923333621111';
   var TEL = '+923333621111';
   var KEY = 'mla-chat-v1';

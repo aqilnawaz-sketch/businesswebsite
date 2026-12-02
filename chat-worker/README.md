@@ -22,7 +22,10 @@ Do **not** upgrade to Workers Paid for this bot.
 Until the Worker's address is put in `/mla-chat.js` (`CHAT_API`), the chat box works in
 **guided mode** (buttons only, no AI).
 
-## One-time setup in the browser (no Node.js needed) — use the MacBook
+## Current setup (2 Dec 2026)
+The Worker `mla-chat` (https://mla-chat.aqilnawaz.workers.dev) is connected to this repository through Cloudflare **Workers Builds**: root directory `chat-worker`, deploy command `npx wrangler deploy`, production branch `main`. Every merge to main redeploys it automatically; nothing needs pasting. After new guides/FAQs, run `python3 chat-worker/build_kb.py` in the same pull request so the bot learns them.
+
+## Old manual setup (not needed any more)
 1. Sign in at https://dash.cloudflare.com with the MLA Cloudflare account (aqilnawaz@gmail.com).
 2. **Workers & Pages → Create → Create Worker** (start from "Hello World"). Name it `mla-chat` → **Deploy**.
 3. **Edit code**: delete everything in `worker.js`, paste the whole of `dist/mla-chat-worker.js`
