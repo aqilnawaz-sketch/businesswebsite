@@ -23,7 +23,7 @@ Until the Worker's address is put in `/mla-chat.js` (`CHAT_API`), the chat box w
 **guided mode** (buttons only, no AI).
 
 ## Current setup (2 Dec 2026)
-The Worker `mla-chat` (https://mla-chat.aqilnawaz.workers.dev) is connected to this repository through Cloudflare **Workers Builds**: root directory `chat-worker`, deploy command `npx wrangler deploy`, production branch `main`. Every merge to main redeploys it automatically; nothing needs pasting. After new guides/FAQs, run `python3 chat-worker/build_kb.py` in the same pull request so the bot learns them.
+The Worker `mla-chat` (https://chat.mlabwp.com.pk; workers.dev address switched off; Cloudflare rate-limiting rule "Chat bot limit": 8 requests per 10 s per IP, block 10 s) is connected to this repository through Cloudflare **Workers Builds**: root directory `chat-worker`, deploy command `npx wrangler deploy`, production branch `main`. Every merge to main redeploys it automatically; nothing needs pasting. After new guides/FAQs, run `python3 chat-worker/build_kb.py` in the same pull request so the bot learns them.
 
 ## Old manual setup (not needed any more)
 1. Sign in at https://dash.cloudflare.com with the MLA Cloudflare account (aqilnawaz@gmail.com).
