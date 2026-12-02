@@ -1,9 +1,10 @@
 /*
  * MLA website assistant — Cloudflare Worker (back end for /mla-chat.js).
  *
- * The browser never sees the AI key. The key lives only in Cloudflare as the secret
- * ANTHROPIC_API_KEY (set with `npx wrangler secret put ANTHROPIC_API_KEY`). Never put
- * the key in this file or anywhere in the repository: the repository is public.
+ * FREE: answers come from Cloudflare Workers AI (binding "AI") on the Workers FREE plan:
+ * 10,000 Neurons a day at no charge. On the free plan Cloudflare cannot bill; when the day's
+ * allowance is used up, requests fail and the chat box tells the visitor to call/WhatsApp.
+ * No API key or payment card is needed. Owner rule (1 Dec 2026): free services only.
  *
  * What it does: takes the visitor's question, finds the most relevant passages from
  * the MLA website itself (kb.json, built by build_kb.py), and asks Claude to answer
@@ -21,7 +22,7 @@ const MAX_TURNS = 12;          // messages kept from the conversation
 const MAX_CHARS = 600;         // per visitor message
 const PER_IP_LIMIT = 20;       // requests per IP per window
 const WINDOW_MS = 10 * 60 * 1000;
-const PASSAGES = 6;            // website passages sent with each question
+const PASSAGES = 4;            // website passages sent with each question
 
 const FIRM_FACTS = `Mian Law Associates (MLA), Bahawalpur. Established 1997. Owner and Principal Advocate: Mian Aqil Nawaz (میاں عاقل نواز), Advocate High Court. Founder Member: Mian Aumer Nawaz, Advocate High Court.
 Address: Chamber No. 39, District Courts, Kachahery Chowk, Bahawalpur 63100, Punjab, Pakistan. Map: https://maps.app.goo.gl/RiEffBUYTa3zJVdw8
@@ -128,7 +129,7 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method !== 'POST') return json({ error: 'method' }, 405, origin);
     if (!ALLOWED_ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, origin);
-    if (!env.ANTHROPIC_API_KEY) return json({ error: 'not_configured' }, 503, origin);
+    if (!env.AI) return json({ error: 'not_configured' }, 503, origin);
 
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
     if (limited(ip)) return json({ error: 'rate_limited' }, 429, origin);
@@ -149,28 +150,25 @@ export default {
       .map((c, i) => `[${i + 1}] ${c.title} — ${c.url}\n${c.text}`)
       .join('\n\n');
 
-    const system = [
-      { type: 'text', text: RULES + '\n\nFIRM FACTS:\n' + FIRM_FACTS, cache_control: { type: 'ephemeral' } },
-      { type: 'text', text: `LANGUAGE: ${lang}\n\nWEBSITE PASSAGES (the only legal information you may use):\n${passages || '(none matched)'}` },
-    ];
+    const system = RULES + '\n\nFIRM FACTS:\n' + FIRM_FACTS +
+      `\n\nLANGUAGE: ${lang}\n\nWEBSITE PASSAGES (the only legal information you may use):\n${passages || '(none matched)'}`;
 
-    let r;
+    let reply = '';
     try {
-      r = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          'x-api-key': env.ANTHROPIC_API_KEY,
-          'anthropic-version': '2023-06-01',
-        },
-        body: JSON.stringify({ model: env.MODEL || 'claude-haiku-5-5', max_tokens: 500, system, messages: msgs }),
+      const out = await env.AI.run(env.MODEL || '@cf/google/gemma-4-26b-a4b-it', {
+        messages: [{ role: 'system', content: system }, ...msgs],
+        max_tokens: 450,
+        temperature: 0.2,
       });
-    } catch {
+      reply = typeof out === 'string' ? out
+        : out && typeof out.response === 'string' ? out.response
+        : out && out.choices && out.choices[0] && out.choices[0].message ? out.choices[0].message.content
+        : '';
+    } catch (e) {
+      // daily free allowance used up, or the model is unavailable
       return json({ error: 'upstream' }, 502, origin);
     }
-    if (!r.ok) return json({ error: 'upstream', status: r.status }, 502, origin);
-    const data = await r.json();
-    const reply = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
+    reply = String(reply || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
     return json({ reply: reply || '' }, 200, origin);
   },
 };

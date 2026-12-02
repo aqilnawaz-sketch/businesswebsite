@@ -2,6 +2,12 @@
 
 Newest first. Branch: `claude/hyperframes-repository-76fmfa`. Status key: **Completed** (in branch) · **Tested** · **Awaiting authorization** · **Not yet verified** (needs live site).
 
+## 2026-12-01 — Chat bot switched to FREE AI (owner: "always use free, else delete the bot option")
+- `chat-worker/` now uses Cloudflare Workers AI on the Workers Free plan (10,000 Neurons/day free; free plan cannot be billed). Model `@cf/google/gemma-4-26b-a4b-it` (listed as still available on Workers Free, Cloudflare changelog 28 Jul 2026). Anthropic API removed: no key, no payment.
+- When the daily free allowance is used up, the chat box shows "call or WhatsApp 0333-3621111"; buttons and booking keep working.
+- `build_kb.py` also writes `chat-worker/dist/mla-chat-worker.js` (one file to paste into the Cloudflare dashboard). README rewritten for browser-only setup.
+- PR #64 (chat box, guided mode) merged by owner instruction 1 Dec 2026.
+
 ## 2026-12-01 — Website assistant (chat box), owner chose by MCQ: AI bot, English + Urdu, leads to WhatsApp
 - New `/mla-chat.js`, loaded (defer) on the 43 pages that load `/mla-track.js`. "Ask MLA" button bottom-left (above the Call button on phones/tablets, so no overlap); panel in the site's dark/gold colours; English/اردو switch (RTL, Nastaliq font loaded only when Urdu is chosen).
 - Shows "general information only, not legal advice; don't type CNIC/FIR details" on every new chat. Menu: practice areas (nine, each linking to its page), office hours, location, online meeting, legal guides.
