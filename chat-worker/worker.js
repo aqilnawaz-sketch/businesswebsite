@@ -157,20 +157,21 @@ export default {
     const system = RULES + '\n\nFIRM FACTS:\n' + FIRM_FACTS +
       `\n\nLANGUAGE: ${lang}\n\nWEBSITE PASSAGES (the only legal information you may use):\n${passages || '(none matched)'}`;
 
-    // Reasoning models (Gemma 4) spend tokens "thinking" before answering, so allow enough room,
-    // read every known output shape, and fall back to a plain instruct model if the answer is empty.
-    // Attempts in order (all free Workers AI models listed in the account on 2 Dec 2026):
-    // 1) Gemma 4 with low reasoning (fast, leaves room for the answer), 2) Gemma 4 default with more room,
-    // 3) Llama 4 Scout (no reasoning step, multilingual) as the backup.
+    // Speed rules (2 Dec 2026): visitors were waiting 40 s+ and then seeing "not available", because up to five
+    // models were tried one after another with no time limit (one with room for 3,000 tokens of "thinking").
+    // Now: the whole answer must come within 20 s (the website gives up at 25 s). Gemma 4 with low reasoning gets
+    // up to 9 s; after that, fast models with no reasoning step are tried with whatever time is left.
+    // All are free Workers AI models (account list, 2 Dec 2026). Several backups, so one retired model never stops the bot.
     const main = env.MODEL || '@cf/google/gemma-4-26b-a4b-it';
-    // Several different backups, so one model being retired by Cloudflare can never stop the bot.
-    const backups = (env.FALLBACK_MODELS || '@cf/meta/llama-4-scout-17b-16e-instruct,@cf/mistralai/mistral-small-3.1-24b-instruct,@cf/meta/llama-3.3-70b-instruct-fp8-fast')
+    const backups = (env.FALLBACK_MODELS || '@cf/meta/llama-4-scout-17b-16e-instruct,@cf/meta/llama-3.3-70b-instruct-fp8-fast,@cf/mistralai/mistral-small-3.1-24b-instruct')
       .split(',').map((m) => m.trim()).filter(Boolean);
     const attempts = [
-      { model: main, extra: { reasoning_effort: 'low' }, max: 1500 },
-      { model: main, extra: {}, max: 3000 },
-      ...backups.map((m) => ({ model: m, extra: {}, max: 700 })),
+      { model: main, extra: { reasoning_effort: 'low' }, max: 900, wait: 9000 },
+      ...backups.map((m) => ({ model: m, extra: {}, max: 500, wait: 8000 })),
     ];
+    const BUDGET_MS = 20000;
+    const started = Date.now();
+    const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout ' + ms + 'ms')), ms))]);
     const pick = (out) => {
       if (!out) return '';
       if (typeof out === 'string') return out;
@@ -183,14 +184,17 @@ export default {
       return '';
     };
     let reply = '';
+    let timedOut = false;
     for (const a of attempts) {
+      const left = BUDGET_MS - (Date.now() - started);
+      if (left < 2500) { timedOut = true; break; }
       try {
-        const out = await env.AI.run(a.model, {
+        const out = await withTimeout(env.AI.run(a.model, {
           messages: [{ role: 'system', content: system }, ...msgs],
           max_tokens: a.max,
           temperature: 0.2,
           ...a.extra,
-        });
+        }), Math.min(a.wait, left));
         reply = String(pick(out) || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
         if (!reply) console.log('empty reply', a.model, JSON.stringify(a.extra), JSON.stringify(out).slice(0, 300));
       } catch (e) {
@@ -198,7 +202,7 @@ export default {
       }
       if (reply) break;
     }
-    if (!reply) return json({ error: 'upstream' }, 502, origin);
+    if (!reply) return json({ error: timedOut ? 'timeout' : 'upstream' }, timedOut ? 504 : 502, origin);
     return json({ reply: reply || '' }, 200, origin);
   },
 };
