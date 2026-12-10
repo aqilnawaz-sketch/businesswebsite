@@ -31,6 +31,7 @@ Website content is general legal information about Pakistani law, not legal advi
 - [How bail works in Pakistan](https://mlabwp.com.pk/legal-guides/bail-in-pakistan/)
 - [FIR cancellation in Pakistan](https://mlabwp.com.pk/legal-guides/fir-cancellation/)
 - [What to do after an FIR is registered](https://mlabwp.com.pk/legal-guides/after-fir-registered-pakistan/)
+- [Cheque dishonour (bounced cheque) under section 489-F PPC](https://mlabwp.com.pk/legal-guides/cheque-dishonour-489f-pakistan/)
 - [Maintenance suit in the Family Court](https://mlabwp.com.pk/legal-guides/maintenance-suit-pakistan/)
 - [Service Tribunal appeal in Punjab](https://mlabwp.com.pk/legal-guides/service-tribunal-appeal-punjab/)
 - [Succession certificate: NADRA or court](https://mlabwp.com.pk/legal-guides/succession-certificate-pakistan/)
