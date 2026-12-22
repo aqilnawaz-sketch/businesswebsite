@@ -214,7 +214,7 @@ h2.st em{font-style:italic;color:var(--gold2)}
 /* ── GALLERY ── */
 .gallery-section{background:var(--bg3);padding:0;overflow:hidden}
 .gallery-strip{display:flex;height:300px}
-.gallery-strip img{flex:1;object-fit:cover;object-position:center center;filter:sepia(25%) grayscale(10%) contrast(1.05);transition:flex .5s cubic-bezier(.4,0,.2,1),filter .4s;cursor:pointer}
+.gallery-strip img{flex:1;height:auto;object-fit:cover;object-position:center center;filter:sepia(25%) grayscale(10%) contrast(1.05);transition:flex .5s cubic-bezier(.4,0,.2,1),filter .4s;cursor:pointer}
 .gallery-strip img:hover{flex:2.6;filter:sepia(5%) grayscale(0%) contrast(1)}
 /* Per-image focus points (grid 3×3: 1=top-left … 9=bottom-right) */
 /* img 1 – Office: focus 8 = bottom-center */
@@ -1562,12 +1562,12 @@ a,button,[onclick],.pc-card,.top-card,.ptab,.gallery-strip img{cursor:pointer;}
 <!-- GALLERY -->
 <div class="gallery-section">
 <div class="gallery-strip">
-<img loading="lazy" decoding="async" alt="Punjab Bar Council certificate of Mian Aqil Nawaz, Advocate High Court" src="/images/punjab-bar-council-certificate.webp" data-src="/images/punjab-bar-council-certificate.webp" onclick="mlaLightbox(this)" style="object-position: center top;" />
-<img loading="lazy" decoding="async" alt="Mian Law Associates office, Bahawalpur" src="/images/mian-law-associates-office-bahawalpur.webp"/>
-<img loading="lazy" decoding="async" alt="Mian Aqil Nawaz, Principal Advocate of Mian Law Associates" src="/images/mian-aqil-nawaz-principal-advocate-bahawalpur.webp"/>
-<img loading="lazy" decoding="async" alt="Mian Aqil Nawaz in his chamber at the District Courts, Bahawalpur" src="/images/mian-aqil-nawaz-advocate-chamber-bahawalpur.webp"/>
-<img loading="lazy" decoding="async" alt="Mian Aqil Nawaz at work in Chamber No. 39, District Courts Bahawalpur" src="/images/mian-aqil-nawaz-chamber-39-district-courts-bahawalpur.webp"/>
-<img loading="lazy" decoding="async" alt="Advocates at Mian Law Associates, Bahawalpur" src="/images/mian-law-associates-advocates-bahawalpur.webp"/>
+<img loading="lazy" decoding="async" alt="Punjab Bar Council certificate of Mian Aqil Nawaz, Advocate High Court" src="/images/punjab-bar-council-certificate.webp" width="1024" height="799" data-src="/images/punjab-bar-council-certificate.webp" onclick="mlaLightbox(this)" style="object-position: center top;" />
+<img loading="lazy" decoding="async" alt="Mian Law Associates office, Bahawalpur" src="/images/mian-law-associates-office-bahawalpur.webp" width="264" height="360"/>
+<img loading="lazy" decoding="async" alt="Mian Aqil Nawaz, Principal Advocate of Mian Law Associates" src="/images/mian-aqil-nawaz-principal-advocate-bahawalpur.webp" width="360" height="360"/>
+<img loading="lazy" decoding="async" alt="Mian Aqil Nawaz in his chamber at the District Courts, Bahawalpur" src="/images/mian-aqil-nawaz-advocate-chamber-bahawalpur.webp" width="280" height="360"/>
+<img loading="lazy" decoding="async" alt="Mian Aqil Nawaz at work in Chamber No. 39, District Courts Bahawalpur" src="/images/mian-aqil-nawaz-chamber-39-district-courts-bahawalpur.webp" width="270" height="360"/>
+<img loading="lazy" decoding="async" alt="Advocates at Mian Law Associates, Bahawalpur" src="/images/mian-law-associates-advocates-bahawalpur.webp" width="240" height="360"/>
 </div>
 </div>
 <!-- QUOTE -->
