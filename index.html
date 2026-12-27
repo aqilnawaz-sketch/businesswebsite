@@ -1288,6 +1288,16 @@ h1.hero-name{order:3;font-size:clamp(2.5rem,4.5vw,4.1rem)!important;line-height:
 .hero-img-side::after{display:none}
 .hero-img-side a,.hero-img-side picture{display:block;height:100%;position:relative;z-index:1}
 .hero-img-side img{opacity:1;filter:none;object-position:50% 12%}
+/* laptop and desktop: smaller framed portrait, calmer text (27 Dec 2026) */
+@media(min-width:961px){
+.hero-inner{padding:52px 32px 56px}
+.hero-inner>*{max-width:min(620px,56%)}
+h1.hero-name{font-size:clamp(2.3rem,3.35vw,3.15rem)!important;line-height:1.14!important;margin:6px 0 18px!important}
+.hero-tagline{font-size:1.08rem;line-height:1.7;max-width:560px!important;margin-bottom:16px}
+.hero-inner>.addr-link{border-bottom:0!important}.hero-title-line{margin-bottom:22px}.hero-btns{margin-bottom:28px}
+.hero-stats{flex-wrap:nowrap;gap:12px;justify-content:space-between;width:100%}.hero-stats .stat{min-width:0;padding:0;flex:0 1 auto}.hero-stats .stat-num{font-size:1.75rem}.hero-stats .stat-label{white-space:nowrap;letter-spacing:.02em;font-size:.8rem}
+.hero-img-side{top:64px;bottom:auto;width:min(27vw,350px);aspect-ratio:4/5;right:max(56px,calc((100vw - 1280px)/2 + 96px));box-shadow:0 30px 70px rgba(0,0,0,.55)}
+}
 /* buttons */
 .btn-gold,.btn-outline{font-size:.86rem;letter-spacing:.08em;min-height:52px;padding:14px 28px}
 .btn-gold{background:linear-gradient(180deg,#ecca78,#c9a444);color:#140c06}
@@ -1415,7 +1425,7 @@ html,body{overflow-x:clip}
 <a class="addr-link" href="https://maps.app.goo.gl/RiEffBUYTa3zJVdw8" rel="noopener noreferrer" target="_blank"><div class="hero-title-line">Advocate High Court | Chamber No. 39, District Courts, Bahawalpur.</div></a>
 <div class="hero-divider"></div>
 <p class="hero-tagline" itemprop="description">
-<span class="tagline-full">Mian Aqil Nawaz, Advocate High Court, leads Mian Law Associates (established 1997) at the District Courts Bahawalpur and the Lahore High Court Bahawalpur Bench, representing clients in civil, criminal, family, property, inheritance, service, constitutional, FIA/cybercrime and anti-corruption/NAB matters.</span>
+<span class="tagline-full">Mian Aqil Nawaz, Advocate High Court, leads Mian Law Associates, established by Mian Aumer Nawaz in 1997, at the District Courts Bahawalpur and the Lahore High Court Bahawalpur Bench, representing clients in civil, criminal, family, property, inheritance, service, constitutional, FIA/cybercrime and anti-corruption/NAB matters.</span>
 <span class="tagline-short">Advocate High Court &amp; Lawyer - District Courts &amp; Lahore High Court Bahawalpur Bench. Est. 1997.</span>
 </p>
 <p class="hero-specialties">Bail Applications · Writ Petitions · FIA &amp; NAB Defence · Property Advocate & Lawyer in Bahawalpur · Family Court · Constitutional Jurisdiction</p><p class="hero-svc-line" style="font-family:'Cormorant Garamond',serif;font-size:0.82rem;color:rgba(240,228,204,0.45);margin-top:8px;font-style:italic;">Services include criminal defence, family litigation, civil disputes and property matters handled with structured legal approach.</p>
