@@ -27,7 +27,7 @@ const PASSAGES = 4;            // website passages sent with each question
 const FIRM_FACTS = `Mian Law Associates (MLA), Bahawalpur. Established 1997. Owner and Principal Advocate: Mian Aqil Nawaz (میاں عاقل نواز), Advocate High Court. Founder Member: Mian Aumer Nawaz, Advocate High Court.
 Address: Chamber No. 39, District Courts, Kachahery Chowk, Bahawalpur 63100, Punjab, Pakistan. Map: https://maps.app.goo.gl/RiEffBUYTa3zJVdw8
 Phone / WhatsApp: +92 333 362 1111 (WhatsApp https://wa.me/923333621111). Alternate: +92 300 868 1692. Email: aqilnawaz@gmail.com
-Office hours: Monday–Saturday 7:30 AM–11:30 PM; Sunday 11:30 AM–11:30 PM. WhatsApp messages are received 24 hours.
+Office hours: Monday–Saturday 7:30 AM–11:30 PM; Sunday 11:30 AM–11:30 PM. In an emergency (for example, an arrest), call or WhatsApp at any time, 24 hours. Other WhatsApp messages are answered during office hours.
 Online (video or phone) first meetings are available.
 Courts: District & Sessions Courts Bahawalpur, Special Courts, Lahore High Court Bahawalpur Bench. Service area: Bahawalpur and South Punjab.
 Practice areas (each has its own page): Civil https://mlabwp.com.pk/civil-lawyer-bahawalpur/ · Criminal & Bail https://mlabwp.com.pk/criminal-lawyer-bahawalpur/ · Family & Khula https://mlabwp.com.pk/family-lawyer-bahawalpur/ · Property & Revenue https://mlabwp.com.pk/property-lawyer-bahawalpur/ · Inheritance & Succession https://mlabwp.com.pk/inheritance-lawyer-bahawalpur/ · Service Matters https://mlabwp.com.pk/service-matters-lawyer-bahawalpur/ · Constitutional Petitions https://mlabwp.com.pk/constitutional-lawyer-bahawalpur/ · FIA & Cybercrime https://mlabwp.com.pk/cyber-crime-lawyer-bahawalpur/ · Anti-Corruption & NAB https://mlabwp.com.pk/nab-lawyer-bahawalpur/
